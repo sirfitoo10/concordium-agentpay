@@ -1,0 +1,26 @@
+{
+  "name": "agentpay-concordium",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "AgentPay x Concordium Trusted Agents - CIS-8004 identity, CIS-8 binding, badge-gated counterparty checks, x402 payments, RegisterData-anchored audit log.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "register": "tsx register.ts",
+    "verify-counterparty": "tsx verify-counterparty.ts",
+    "audit": "tsx audit.ts"
+  },
+  "dependencies": {
+    "@concordium/web-sdk": "^12.1.0",
+    "@x402/concordium": "^2.33.0",
+    "@x402/core": "^2.33.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

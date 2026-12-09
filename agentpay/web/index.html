@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AgentPay — invoices an AI agent can pay, inside rails you set</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 880px; padding: 0 1rem; line-height: 1.45; }
+  section { border: 1px solid #ddd; border-radius: 12px; padding: 1rem 1.25rem; margin: 1rem 0; }
+  pre { background: #f6f6f6; padding: .75rem; border-radius: 8px; white-space: pre-wrap; word-break: break-all; min-height: 2.5em; }
+  input { padding: .4rem; margin: .2rem .3rem .2rem 0; }
+  button { padding: .45rem .9rem; margin: .2rem .3rem .2rem 0; cursor: pointer; }
+  .big { font-size: 1.15rem; font-weight: 600; }
+  dt { font-weight: 600; } dd { margin: 0 0 .4rem 0; }
+</style>
+</head>
+<body>
+<h1>AgentPay</h1>
+<p>Invoices in <strong>tUSD8 on Aevum</strong> that a human <em>or an AI agent</em> can pay —
+with the amount and the payee locked into the merchant's own signature, and the agent
+fenced in by on-chain caps, an allowlist, and a pause switch.</p>
+
+<section>
+  <button id="connect">Connect wallet</button>
+  <dl>
+    <dt>Account</dt><dd id="account">—</dd>
+    <dt>tUSD8 balance</dt><dd id="balance">—</dd>
+    <dt>Your payee name</dt><dd id="myName">—</dd>
+  </dl>
+  <input id="myNameInput" placeholder="your-name (a-z 0-9 . _ -)" size="28" />
+  <button id="registerName">Register my payee name</button>
+</section>
+
+<section>
+  <h2>Merchant — create an invoice</h2>
+  <input id="invAmount" placeholder="Amount, e.g. 25.50" size="14" />
+  <input id="invLabel" placeholder="Label, e.g. logo-design-may" size="26" />
+  <input id="invExpiry" placeholder="Expiry minutes (1440)" size="16" />
+  <button id="createInvoice">Sign invoice</button>
+  <button id="announceInvoice">Announce on-chain</button>
+  <div><input id="payLink" readonly size="90" placeholder="payment link appears here" /></div>
+  <pre id="merchantLog"></pre>
+</section>
+
+<section>
+  <h2>Payer — check who you're paying, then pay</h2>
+  <input id="payLinkInput" placeholder="paste a payment link" size="60" />
+  <button id="loadLink">Load invoice</button>
+  <dl>
+    <dt>Payee name (from the on-chain registry)</dt><dd class="big" id="payeeName">—</dd>
+    <dt>Payee address</dt><dd id="payeeAddr">—</dd>
+    <dt>Amount (locked by the merchant's signature)</dt><dd class="big" id="payAmount">—</dd>
+    <dt>Quote expires</dt><dd id="payExpiry">—</dd>
+    <dt>Status</dt><dd id="payStatus">—</dd>
+  </dl>
+  <button id="payNow">Pay invoice</button>
+  <pre id="payerLog"></pre>
+</section>
+
+<section>
+  <h2>Agent vault — what the AI agent may do</h2>
+  <button id="refreshVault">Refresh</button>
+  <pre id="vaultState">—</pre>
+  <h3>Recent agent payments</h3>
+  <pre id="vaultEvents">—</pre>
+</section>
+
+<script src="config.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

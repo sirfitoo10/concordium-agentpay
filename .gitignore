@@ -1,0 +1,27 @@
+# Dependencies & build output
+node_modules/
+dist/
+
+# Secrets - NEVER commit key material
+.env
+*.keys.json
+keys/*
+**/keys/*
+!keys/README.md
+!**/keys/README.md
+
+# Runtime state
+audit-log.jsonl
+audit-anchors.json
+x402-spend-state.json
+
+# AgentPay (Foundry) build artifacts - deps are installed, not committed
+agentpay/lib/
+agentpay/out/
+agentpay/cache/
+agentpay/agent/node_modules/
+agentpay/agent/inbox/*
+!agentpay/agent/inbox/.gitkeep
+
+# Generated agent card (canonical copy is hosted on GitHub Pages)
+agent-card.generated.json

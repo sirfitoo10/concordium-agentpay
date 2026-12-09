@@ -1,0 +1,3 @@
+This project adapts MockUSD8 and the checkout design pattern from the Aevum
+starter kit by QDay (https://github.com/qday-io/aevum-starter-kit), MIT License,
+Copyright (c) QDay. All other code is original to this project (MIT, see LICENSE).
